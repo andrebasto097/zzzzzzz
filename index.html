@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lojas de Planaltina-DF</title>
+  <meta name="description" content="Encontre lojas e serviços em Planaltina-DF por categoria, com fotos, produtos e contatos." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Descubra Planaltina-DF</h1>
+      <p></p>
+      <div class="actions">
+        <input type="text" id="searchInput" placeholder="Buscar por nome, produto ou endereço..." aria-label="Buscar" />
+        <button id="clearFilters" class="secondary">filtros</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="filters container" aria-label="Filtros por categoria">
+    <div class="chips" id="categoryChips"><!-- Geradas via JS --></div>
+    <div class="toggles">
+      <label class="toggle">
+        <input type="checkbox" id="openNowToggle" />
+        <span>Aberto agora</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="highlightToggle" />
+        <span>Mostrar destaques</span>
+      </label>
+    </div>
+    <!-- Botão Filtros para Mobile -->
+    <button id="openFiltersModal" class="btn-filters-mobile">☰ Filtros</button>
+  </nav>
+
+  <!-- Modal de Filtros para Mobile -->
+  <div id="filtersModal" class="modal filters-modal" aria-hidden="true" role="dialog">
+    <div class="modal-content filters-modal-content">
+      <div class="filters-modal-header">
+        <h2>Filtrar por Categoria</h2>
+        <button class="close" id="closeFiltersModal" aria-label="Fechar">×</button>
+      </div>
+      <div class="filters-modal-body">
+        <div id="categoryChipsMobile" class="chips-mobile">
+          <button class="chip" data-category="">Todas</button>
+          <button class="chip" data-category="Açougue">Açougue</button>
+          <button class="chip" data-category="Campo de Futebol">Campo de Futebol</button>
+          <button class="chip" data-category="Depósito de Bebidas">Depósito de Bebidas</button>
+          <button class="chip" data-category="LOTERICA">LOTERICA</button>
+          <button class="chip" data-category="Padaria">Padaria</button>
+          <button class="chip" data-category="Parque">Parque</button>
+          <button class="chip" data-category="Pista de Corrida/pedalada">Pista de Corrida</button>
+          <button class="chip" data-category="RESTAURANTE PETISCO GRILL">Restaurante</button>
+          <button class="chip" data-category="SUSHI">SUSHI</button>
+          <button class="chip" data-category="Papelaria">Papelaria</button>
+          
+          <button class="chip" data-category="Salão Masculino">Salão Masculino</button>
+          <button class="chip" data-category="Supermercados">Supermercados</button>
+        </div>
+        <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--border);" />
+        <h3 style="margin-bottom: 1rem;">Mais Filtros</h3>
+        <label class="toggle toggle-mobile">
+          <input type="checkbox" id="openNowToggleMobile" />
+          <span>Aberto agora</span>
+        </label>
+        <label class="toggle toggle-mobile">
+          <input type="checkbox" id="highlightToggleMobile" />
+          <span>Mostrar destaques</span>
+        </label>
+        <button id="clearFiltersMobile" class="btn secondary" style="width: 100%; margin-top: 1rem;">Limpar Filtros</button>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="filtersModalBackdrop"></div>
+  </div>
+
+  <main class="container">
+    <section id="resultsInfo" class="results-info">0 resultados</section>
+
+    <section id="storeGrid" class="grid">
+
+      <article class="card store-card"
+        data-id="acougue Sobradinho carnes"
+        data-category="Açougue"
+        data-highlight="true"
+        data-phone="(61) 33898854"
+        data-whatsapp="(61) 9 9999-1000"
+        data-address="st.leste buritis , Quadra 1, Planaltina-DF"
+        data-hours="Seg-Sáb 08:00–19:00">
+        <img class="cover" src="imagens/sobradinho carnes.jpeg" onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561531?w=800&h=450&fit=crop'" alt="Capa da loja" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Sobradinho carnes</h3>
+          <p class="store-desc">Carnes selecionadas, cortes especiais e atendimento rápido.</p>
+          <div class="badges">
+            <span class="badge">Açougue</span>
+            <span class="badge">★ Destaque</span>
+          </div>
+          <p class="meta">
+            <span class="address">VILA BURITIS, Quadra 1, Planaltina-DF</span>
+            <span class="dot">•</span>
+            <span class="hours">Seg-Sáb 07:30–19:00 Dom 08:00 as 12:30</span>
+          </p>
+          <div class="actions-row">
+            <button class="btn primary open-details">Ver detalhes</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="Acougue ROTA DAS CARNES"
+        data-category="Açougue"
+        data-phone="(61) 999841057"
+        data-whatsapp="(61) 9 9984-1057"
+        data-address="SRL Q4, Centro, AO LADO DA FEIRA Planaltina-DF"
+        data-hours="Todos os dias 08:00–22:00">
+        <img class="cover" src="imagens/ROTA DAS CARNES.jpeg" onerror="this.src='https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=800&h=450&fit=crop'" alt="Açougue Rota das Carnes" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">ROTA DAS CARNES</h3>
+          <p class="store-desc">Carnes selecionadas, cortes especiais.</p>
+          <div class="badges"><span class="badge">Açougue</span></div>
+          <p class="meta">
+            <span class="address">Rua 3, Centro, Planaltina-DF</span>
+            <span class="dot">•</span>
+            <span class="hours">Todos os dias 08:00–22:00</span>
+          </p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="barbearia PEKAS"
+        data-category="Salão Masculino"
+        data-highlight="true"
+        data-phone="(61) 3555-3300"
+        data-whatsapp="(61) 9 94007851"
+        data-address="QE 6, Conj. K, JARDIM RORIZ Planaltina-DF"
+        data-hours="Ter-Dom 09:00–20:00">
+        <img class="cover" src="imagens/peka's.jpeg" onerror="this.src='https://images.unsplash.com/photo-1599351751059-1b83db109653?w=800&h=450&fit=crop'" alt="Barbearia PEKA'S" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Barbearia PEKA'S</h3>
+          <p class="store-desc">Cortes, barba e cuidados masculinos.</p>
+          <div class="badges"><span class="badge">Salão Masculino</span><span class="badge">★ Destaque</span></div>
+          <p class="meta">
+            <span class="address">QE 6, Conj. K, JARDIM RORIZ Planaltina-DF</span>
+            <span class="dot">•</span>
+            <span class="hours">Ter-Dom 09:00–20:00</span>
+          </p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+      <article class="card store-card"
+        data-id="barbearia BARBEARIA DO LENNI"
+        data-category="Salão Masculino"
+        data-highlight="true"
+        data-whatsapp="(61) 9 95020934"
+        data-address="ST RESIDENCIAL LESTE, BURITIS QUADRA 4, VILA BURITIS Planaltina-DF"
+        data-hours="Ter-Dom 09:00–19:00">
+        <img class="cover" src="imagens/lenni.jpeg" onerror="this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=450&fit=crop'" alt="Barbearia DO LENNI" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Barbearia DO LENNI</h3>
+          <p class="store-desc">Cortes, barba e cuidados masculinos.</p>
+          <div class="badges">ST RESIDENCIAL LESTE, BURITIS QUADRA 4, VILA BURITIS Planaltina-DF<span class="badge">Salão Masculino</span><span class="badge">★ Destaque</span></div>
+          <p class="meta">
+            <span class="address"></span>
+            <span class="dot">•</span>
+            <span class="hours">Ter-Dom 09:00–19:00</span>
+          </p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="RESTAURANTE PETISCO GRILL"
+        data-category="RESTAURANTE PETISCO GRILL"
+        data-phone="(61) 34890138"
+        data-address="Q3. JARDIM RORIZ, Planaltina-DF"
+        data-hours="Seg-Sáb 09:00–19:00">
+        <img class="cover" src="imagens/petisco grill.jpeg" onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561531?w=800&h=450&fit=crop'" alt="PETISCO GRILL" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">PETISCO GRILL</h3>
+          <p class="store-desc">COMIDA BOA, PREÇO BOM E AMBIENTE ORGANIZADO.</p>
+          <div class="badges"><span class="badge">RESTAURANTE PETISCO GRILL</span></div>
+          <p class="meta">
+            <span class="address">Q3. JARDIM RORIZ, Planaltina-DF</span>
+            <span class="dot">•</span>
+            <span class="hours">Seg-Sáb 09:00–19:00</span>
+          </p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="bebidas JP"
+        data-category="Depósito de Bebidas"
+        data-highlight="true"
+        data-whatsapp="(61) 9 92511645"
+        data-address="Qd. 5, JARDIM RORIZ, Planaltina-DF"
+        data-hours="Seg-Dom 09:00–23:00">
+        <img class="cover" src="imagens/jp.jpeg" onerror="this.src='https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&h=450&fit=crop'" alt="Depósito JP" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Depósito de Bebidas JP</h3>
+          <p class="store-desc">Bebidas geladas, gelo e carvão para seu evento.</p>
+          <div class="badges"><span class="badge">Depósito de Bebidas</span><span class="badge">★ Destaque</span></div>
+          <p class="meta"><span class="address">Qd. 5, JARDIM RORIZ, Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Dom 10:00–23:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+      <article class="card store-card"
+        data-id="ZERO GRAU DISTRIBUIDORA DE BEBIDAS E CONVENIENCIA"
+        data-category="Depósito de Bebidas"
+        data-highlight="true"
+        data-whatsapp="(61) 9 91853808"
+        data-address="Qd. F, VILA NOSSA SENHORA DE FÁTIMA, Planaltina-DF"
+        data-hours="Seg-Dom 10:00–00:00">
+        <img class="cover" src="imagens/zero grau.jpeg" onerror="this.src='https://images.unsplash.com/photo-1608270861620-7b9c4ce20ca6?w=800&h=450&fit=crop'" alt="Zero Grau" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Depósito de Bebidas ZERO GRAU</h3>
+          <p class="store-desc">Bebidas geladas, gelo e carvão para seu evento.</p>
+          <div class="badges"><span class="badge">Depósito de Bebidas</span><span class="badge">★ Destaque</span></div>
+          <p class="meta"><span class="address">Qd. F, VILA NOSSA SENHORA DE FÁTIMA, Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Dom 10:00–00:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="parque-estacao"
+        data-category="Parque"
+        data-phone=""
+        data-whatsapp=""
+        data-address="Setor Parque, Planaltina-DF"
+        data-hours="Diariamente 06:00–20:00">
+        <img class="cover" src="imagens/sucupira.jpeg" onerror="this.src='https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&h=450&fit=crop'" alt="Parque Sucupira" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Parque Ecológico Sucupira</h3>
+          <p class="store-desc">Área verde para caminhada e lazer.</p>
+          <div class="badges"><span class="badge">Parque</span></div>
+          <p class="meta"><span class="address">Setor Parque, Planaltina-DF</span><span class="dot">•</span><span class="hours">Diariamente 06:00–20:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="CAMPO SINTÉTICO JARDIM RORIZ"
+        data-category="Campo de Futebol"
+        data-address="Q6, JARDIM RORIZ, Planaltina-DF"
+        data-hours="Seg-Dom 08:00–22:00">
+        <img class="cover" src="imagens/sintetico.jpeg" onerror="this.src='https://images.unsplash.com/photo-1518611505868-48510c2e022f?w=800&h=450&fit=crop'" alt="Campo Sintético" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Campo dos Campeões</h3>
+          <p class="store-desc">Locação de campo society, torneios e escolinha.</p>
+          <div class="badges"><span class="badge">Campo de Futebol</span></div>
+          <p class="meta"><span class="address">Q6, JARDIM RORIZ, Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Dom 08:00–22:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="ciclovia br 020"
+        data-category="Pista de Corrida/pedalada"
+        data-phone=""
+        data-whatsapp=""
+        data-address="Anel Viário, Planaltina-DF"
+        data-hours="Diariamente 24hrs">
+        <img class="cover" src="imagens/cooper.jpeg" onerror="this.src='https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&h=450&fit=crop'" alt="Pista de Corrida" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Pista de Corrida/pedalada 020</h3>
+          <p class="store-desc">Percurso para corrida e ciclismo, iluminação noturna.</p>
+          <div class="badges"><span class="badge">Pista de Corrida</span></div>
+          <p class="meta"><span class="address">Anel Viário, Planaltina-DF</span><span class="dot">•</span><span class="hours">24hrs</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="SUSHI JAPA BRASIL"
+        data-category="SUSHI"
+        data-highlight="true"
+        data-phone="(61) 3888-7700"
+        data-whatsapp="(61) 9 9333-7700"
+        data-address="ST. RES. LESTE, BURITIS Q4, Planaltina-DF"
+        data-hours="Ter-Dom 18:00–23:00">
+        <img class="cover" src="imagens/sushi brasil.jpeg" onerror="this.src='https://images.unsplash.com/photo-1579871494635-c526f5d6f4ee?w=800&h=450&fit=crop'" alt="Sushi Japa Brasil" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Sushi Japa Brasil</h3>
+          <p class="store-desc">Sushi fresco, pratos tradicionais e delivery.</p>
+          <div class="badges"><span class="badge">SUSHI</span><span class="badge">★ Destaque</span></div>
+          <p class="meta"><span class="address">ST. RES. LESTE, BURITIS Q4, Planaltina-DF</span><span class="dot">•</span><span class="hours">Ter-Dom 18:00–23:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="Supermercado Baratissimo"
+        data-category="Supermercados"
+        data-phone="(61) 3384-5678"
+        data-whatsapp="(61) 9 8384-5678"
+        data-address="Q6 JARDIM RORIZ - Planaltina-DF"
+        data-hours="Seg-Dom 08:00–22:00">
+        <img class="cover" src="imagens/baratissimmo.jpeg" onerror="this.src='https://images.unsplash.com/photo-1553531088-2f6ba1e8b47d?w=800&h=450&fit=crop'" alt="Supermercado Baratissimo" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Supermercado Baratissimo</h3>
+          <p class="store-desc">Supermercado moderno e completo com produtos frescos.</p>
+          <div class="badges"><span class="badge">Supermercados</span></div>
+          <p class="meta"><span class="address">Q6 JARDIM RORIZ - Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Sab 08:00–21:00 Dom 08:00 as 13:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="supermercado Ferreira"
+        data-category="Supermercados"
+        data-highlight="true"
+        data-phone="(61) 3385-9012"
+        data-whatsapp="(61) 9 8385-9012"
+        data-address="Q4 JARDIM RORIZ - Planaltina-DF"
+        data-hours="Seg-Dom 08:00–20:00">
+        <img class="cover" src="imagens/ferreira (2).jpeg" onerror="this.src='https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=800&h=450&fit=crop'" alt="Supermercado Ferreira" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Supermercado Ferreira</h3>
+          <p class="store-desc">Estabelecimento consolidado com ótima variedade de produtos.</p>
+          <div class="badges"><span class="badge">Supermercados</span><span class="badge">★ Destaque</span></div>
+          <p class="meta"><span class="address">Q4 JARDIM RORIZ - Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Sab 08:00–20:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="ATACADÃO DIA A DIA"
+        data-category="Supermercados"
+        data-highlight="true"
+        data-phone="(61) 30519377"
+        data-address="SETOR DE AREAS ESPECIAIS NORTE - Planaltina-DF"
+        data-hours="Seg-Dom 07:00–22:00">
+        <img class="cover" src="imagens/dia a dia.jpeg" onerror="this.src='https://images.unsplash.com/photo-1582050001756-fc60c2e6e1ad?w=800&h=450&fit=crop'" alt="Atacadão Dia a Dia" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">ATACADÃO DIA A DIA</h3>
+          <p class="store-desc">Estabelecimento consolidado com ótima variedade de produtos.</p>
+          <div class="badges"><span class="badge">Supermercados</span><span class="badge">★ Destaque</span></div>
+          <p class="meta"><span class="address">Avenida Independência - Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Sab 07:00–22:00 Dom 07:00 as 20:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+       <article class="card store-card"
+        data-id="LOTERICA LANCE CERTO"
+        data-category="LOTERICA"
+        data-highlight="true"
+        data-phone="(61) 33895654"
+        data-address="Q4, JARDIM RORIZ - Planaltina-DF"
+        data-hours="Seg-Dom 08:00–19:00">
+        <img class="cover" src="imagens/loterica.jpeg" onerror="this.src='https://images.unsplash.com/photo-1550355291-bbee04a92027?w=800&h=450&fit=crop'" alt="Lotérica Lance Certo" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">LOTERICA LANCE CERTO</h3>
+          <p class="store-desc">Serviços de loteria e conveniência.</p>
+          <div class="badges"><span class="badge">LOTERICA</span><span class="badge">★ Destaque</span></div>
+          <p class="meta"><span class="address">Q 4, JARDIM RORIZ, Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Sab 07:00–22:00 Dom 07:00 as 20:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="supermercado Do Bairro"
+        data-category="Supermercados"
+        data-phone="(61) 3386-3456"
+        data-whatsapp="(61) 9 8386-3456"
+        data-address="quadra 6 jardim roriz - Planaltina-DF"
+        data-hours="Seg-Dom 08:00–21:00">
+        <img class="cover" src="imagens/Do bairro.jpeg" onerror="this.src='https://images.unsplash.com/photo-1578275055645-cd64e5f1ddc0?w=800&h=450&fit=crop'" alt="Supermercado Do Bairro" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Supermercado DO bairro</h3>
+          <p class="store-desc">Especializado em ofertas e preços competitivos.</p>
+          <div class="badges"><span class="badge">Supermercados</span></div>
+          <p class="meta"><span class="address">Q6 JARDIM RORIZ - Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Sab 07:00–21:00  Dom 07:00 as 19:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+       <article class="card store-card"
+        data-id="supermercado PIAUÍ"
+        data-category="Supermercados"
+        data-phone="(61) 33897499"
+        data-address="quadra 4, VILA BURITIS - Planaltina-DF"
+        data-hours="Seg-Dom 06:30–22:00">
+        <img class="cover" src="imagens/piaui.jpeg" onerror="this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=450&fit=crop'" alt="Supermercado PIAUÍ" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Supermercado PIAUÍ</h3>
+          <p class="store-desc">Especializado em ofertas e preços competitivos.</p>
+          <div class="badges"><span class="badge">Supermercados</span></div>
+          <p class="meta"><span class="address">ST. RESIDENCIAL LESTE, BURITIS Q4- Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Sab 07:00–21:00  Dom 07:00 as 19:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="supermercado São Francisco"
+        data-category="Supermercados"
+        data-phone="(61) 3387-7890"
+        data-whatsapp="(61) 9 8387-7890"
+        data-address="Q4, CONJUNTO 4J LOTE 1 JARDIM RORIZ - Planaltina-DF"
+        data-hours="Seg-Dom 08:00–23:00">
+        <img class="cover" src="imagens/sao francisco.jpeg" onerror="this.src='https://images.unsplash.com/photo-1603073163234-f0b1a5259d37?w=800&h=450&fit=crop'" alt="Supermercado São Francisco" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Supermercado São Francisco</h3>
+          <p class="store-desc">Grande variedade de marcas, setor de hortifrúti premium.</p>
+          <div class="badges"><span class="badge">Supermercados</span></div>
+          <p class="meta"><span class="address">Q4, CONJUNTO 4J LOTE 1 JARDIM RORIZ</span><span class="dot">•</span><span class="hours">Seg-Sab 07:00–21:00 Dom 07:00–14:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="padaria MIL DELICIAS"
+        data-category="Padaria"
+        data-phone="(61) 33883736"
+        data-address="ST. TRADICIONAL Q19 - Planaltina-DF"
+        data-hours="Seg-Dom 06:00–21:00">
+        <img class="cover" src="imagens/mil delicias.jpeg" onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&h=450&fit=crop'" alt="Padaria Mil Delícias" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Padaria MIL DELÍCIAS</h3>
+          <p class="store-desc">Pães frescos, bolos e lanches rápidos. Atendimento com carinho.</p>
+          <div class="badges"><span class="badge">Padaria</span></div>
+          <p class="meta"><span class="address">ST. TRADICIONAL Q19 - Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Dom 06:00–21:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="padaria PÃO E GOURMET"
+        data-category="Padaria"
+        data-phone="(61) 33897610"
+        data-address="AVENIDA INDEPENDÊNCIA QD 2 BLOCO C, LOJA A - Planaltina-DF"
+        data-hours="Seg-Dom 06:20–21:00">
+        <img class="cover" src="imagens/pao e gourmet.jpeg" onerror="this.src='https://images.unsplash.com/photo-1586985289688-cacb595b86ea?w=800&h=450&fit=crop'" alt="Padaria Pão e Gourmet" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Padaria PÃO E GOURMET</h3>
+          <p class="store-desc">Pães frescos, bolos e lanches rápidos. Atendimento com carinho.</p>
+          <div class="badges"><span class="badge">Padaria</span></div>
+          <p class="meta"><span class="address">AVENIDA INDEPENDÊNCIA QD 2 BLOCO C, LOJA A - Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Dom 06:20–21:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="padaria JOSPINA"
+        data-category="Padaria"
+        data-phone="(61) 3389537"
+        data-address="ST. RESIDENCIAL LESTE, BURITIS Q4 - Planaltina-DF"
+        data-hours="Seg-Dom 06:20–21:00">
+        <img class="cover" src="imagens/jospina.jpeg" onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561531?w=800&h=450&fit=crop'" alt="Padaria Jospina" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Padaria JOSPINA</h3>
+          <p class="store-desc">Pães frescos, bolos e lanches rápidos. Atendimento com carinho.</p>
+          <div class="badges"><span class="badge">Padaria</span></div>
+          <p class="meta"><span class="address">ST. RESIDENCIAL LESTE, BURITIS Q4 - Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Dom 06:20–21:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+      <article class="card store-card"
+        data-id="padaria PÃES E PIZZA ADRIANO"
+        data-category="Padaria"
+        data-phone="(61) 33888169"
+        data-address="Q5, JARDIM RORIZ - Planaltina-DF"
+        data-hours="Seg-Dom 06:00–23:00">
+        <img class="cover" src="imagens/adriano.jpeg" onerror="this.src='https://images.unsplash.com/photo-1586985289688-cacb595b86ea?w=800&h=450&fit=crop'" alt="Padaria Pães e Pizza Adriano" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">Padaria PÃES E PIZZA ADRIANO</h3>
+          <p class="store-desc">Pães frescos, bolos e lanches rápidos. Atendimento com carinho.</p>
+          <div class="badges"><span class="badge">Padaria</span></div>
+          <p class="meta"><span class="address">Q5, JARDIM RORIZ - Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Dom 06:00–23:00</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+      <article class="card store-card"
+        data-id="AQUI TEM PAPELARIA"
+        data-category="Papelaria"
+        data-phone="(61) 30282916"
+        data-whatsapp="(61) 30282916"
+        data-address="Q5, JARDIM RORIZ - Planaltina-DF"
+        data-hours="Seg-Sab 08:00–18:30">
+        <img class="cover" src="imagens/papelaria.jpeg" onerror="this.src='https://images.unsplash.com/photo-1586985289688-cacb595b86ea?w=800&h=450&fit=crop'" alt="Padaria Pães e Pizza Adriano" loading="lazy" />
+        <div class="content">
+          <h3 class="store-name">AQUI TEM PAPELARIA</h3>
+          <p class="store-desc">Papelaria completa. Atendimento com carinho.</p>
+          <div class="badges"><span class="badge">Papelaria</span></div>
+          <p class="meta"><span class="address">Q5, JARDIM RORIZ - Planaltina-DF</span><span class="dot">•</span><span class="hours">Seg-Sab 08:00–18:30</span></p>
+          <div class="actions-row"><button class="btn primary open-details">Ver detalhes</button></div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Sobre</h3>
+          <p>Plataforma de descoberta de lojas e serviços em Planaltina-DF. Encontre tudo o que você precisa na sua região.</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Desenvolvedor</h3>
+          <p>Desenvolvido por <strong>Bastto Marketing</strong></p>
+          <p style="font-size: 0.9rem; color: var(--text-light);">
+            🎯 Serviços de Marketing Digital<br>
+            💻 Desenvolvimento Web <br>
+            📱 Gestão de Redes Sociais. 
+            Além de criar sua página personalizada no nosso sistema, oferecemos serviços completos de marketing digital para aumentar sua visibilidade e atrair mais clientes.
+Com estratégias modernas, ajudamos sua empresa a se destacar em Planaltina-DF e conquistar resultados reais.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Conecte-se</h3>
+          <div class="social-links">
+            <a href="https://www.instagram.com/bastto_marketing?igsh=MWp3YjVmYWt3M3R1Yg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+              📷 Instagram
+            </a>
+            <a href="https://wa.me/5561998247363" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp">
+              💬 WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Lojas Planaltina-DF. Todos os direitos reservados.</p>
+        <p style="font-size: 0.85rem; color: var(--text-light);">Feito com ❤️ por <strong>Bastto Marketing</strong> • HTML • CSS • JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de detalhes -->
+  <div id="detailsModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="close" id="closeModal" aria-label="Fechar">×</button>
+      <div id="modalBody"><!-- Conteúdo dinâmico via JS --></div>
+    </div>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
